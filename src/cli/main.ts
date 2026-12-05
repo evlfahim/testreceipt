@@ -29,10 +29,7 @@ if (cmd === '--version' || cmd === '-v') {
       env: process.env,
     });
     const output = `${result.stdout ?? ''}${result.stderr ?? ''}`;
-    const receipt = buildReceipt(testCommand, output, { cwd: process.cwd() });
-    if (result.status !== 0 && receipt.status === 'passed') {
-      receipt.status = 'failed';
-    }
+    const receipt = buildReceipt(testCommand, output, { cwd: process.cwd(), exitCode: result.status ?? 1 });
     const dir = join(process.cwd(), '.testreceipt');
     mkdirSync(dir, { recursive: true });
     const receiptPath = join(dir, 'receipt.json');

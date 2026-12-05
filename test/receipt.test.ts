@@ -37,3 +37,21 @@ describe('buildReceipt', () => {
     expect(md).toContain('Environment');
   });
 });
+
+describe('pass path', () => {
+  it('shows a pass summary and skips failure-only fields', () => {
+    const r = buildReceipt('npx vitest run', 'Test Files  1 passed\nTests  3 passed\n', { exitCode: 0, exec: fakeExec });
+    expect(r.status).toBe('passed');
+    expect(r.summary).toBe('All tests passed');
+    expect(r.testFile).toBeUndefined();
+    expect(r.expected).toBeUndefined();
+    expect(r.actual).toBeUndefined();
+    expect(r.owner).toBeUndefined();
+    expect(r.nextAction).toBeUndefined();
+    const md = renderMarkdown(r);
+    expect(md).toContain('✅');
+    expect(md).toContain('All tests passed');
+    expect(md).not.toContain('**Owner:**');
+    expect(md).not.toContain('**Next:**');
+  });
+});

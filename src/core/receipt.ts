@@ -29,34 +29,43 @@ export interface BuildReceiptOptions {
   exec?: ExecFn;
   readFile?: (path: string) => string | null;
   now?: () => Date;
+  exitCode?: number;
 }
 
 export function buildReceipt(command: string, output: string, opts: BuildReceiptOptions = {}): Receipt {
   const parsed = parseFailureOutput(output, command);
   const env = captureEnv({ exec: opts.exec, cwd: opts.cwd });
-  const owner = parsed.testFile
+  const status: Receipt['status'] = opts.exitCode !== undefined
+    ? (opts.exitCode === 0 ? 'passed' : 'failed')
+    : (/\b(failed|FAIL|✗|×)\b/i.test(output) ? 'failed' : 'passed');
+  const owner = status === 'failed' && parsed.testFile
     ? resolveOwner(parsed.testFile, { cwd: opts.cwd, exec: opts.exec, readFile: opts.readFile })
     : { source: 'none' as const };
-  const nextAction = suggestNextAction(parsed) ?? undefined;
+  const nextAction = status === 'failed' ? (suggestNextAction(parsed) ?? undefined) : undefined;
 
-  const status: Receipt['status'] = /\b(failed|FAIL|✗|×)\b/i.test(output) ? 'failed' : 'passed';
-  const summary = parsed.testName
-    ? `${parsed.testFile ?? 'unknown'}: ${parsed.testName}`
-    : parsed.testFile ?? 'test failure';
+  const summary = status === 'passed'
+    ? 'All tests passed'
+    : parsed.testName
+      ? `${parsed.testFile ?? 'unknown'}: ${parsed.testName}`
+      : parsed.testFile ?? 'test failure';
 
+  const passed = status === 'passed';
   return {
     command,
     status,
     summary,
     runner: parsed.runner,
-    testFile: parsed.testFile,
-    testName: parsed.testName,
-    expected: parsed.expected,
-    actual: parsed.actual,
+    ...(passed ? {} : {
+      testFile: parsed.testFile,
+      testName: parsed.testName,
+      expected: parsed.expected,
+      actual: parsed.actual,
+      owner: owner.owner,
+      ownerSource: owner.source,
+      nextAction,
+    }),
+    ...(passed ? { ownerSource: 'none' as const } : {}),
     env,
-    owner: owner.owner,
-    ownerSource: owner.source,
-    nextAction,
     timestamp: (opts.now ?? (() => new Date()))().toISOString(),
   };
 }
@@ -67,18 +76,22 @@ export function renderJson(receipt: Receipt): string {
 
 export function renderMarkdown(receipt: Receipt): string {
   const lines: string[] = [];
-  const icon = receipt.status === 'failed' ? '❌' : '✅';
+  const passed = receipt.status === 'passed';
+  const icon = passed ? '✅' : '❌';
   lines.push(`${icon} **${receipt.summary}**`);
   lines.push('');
   lines.push(`- **Command:** \`${receipt.command}\``);
   lines.push(`- **Runner:** ${receipt.runner}`);
-  if (receipt.testFile) lines.push(`- **File:** \`${receipt.testFile}\``);
-  if (receipt.expected !== undefined || receipt.actual !== undefined) {
-    lines.push(`- **Expected:** \`${receipt.expected ?? '—'}\``);
-    lines.push(`- **Actual:** \`${receipt.actual ?? '—'}\``);
+  if (!passed) {
+    if (receipt.testFile) lines.push(`- **File:** \`${receipt.testFile}\``);
+    if (receipt.testName) lines.push(`- **Test:** ${receipt.testName}`);
+    if (receipt.expected !== undefined || receipt.actual !== undefined) {
+      lines.push(`- **Expected:** \`${receipt.expected ?? '—'}\``);
+      lines.push(`- **Actual:** \`${receipt.actual ?? '—'}\``);
+    }
+    lines.push(`- **Owner:** ${receipt.owner ?? 'unknown'}${receipt.ownerSource !== 'none' ? ` (${receipt.ownerSource})` : ''}`);
+    if (receipt.nextAction) lines.push(`- **Next:** \`${receipt.nextAction.command}\` — ${receipt.nextAction.reason}`);
   }
-  lines.push(`- **Owner:** ${receipt.owner ?? 'unknown'}${receipt.ownerSource !== 'none' ? ` (${receipt.ownerSource})` : ''}`);
-  if (receipt.nextAction) lines.push(`- **Next:** \`${receipt.nextAction.command}\` — ${receipt.nextAction.reason}`);
   lines.push('');
   lines.push('### Environment');
   lines.push(`- node ${receipt.env.node}`);
