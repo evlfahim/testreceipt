@@ -1,0 +1,91 @@
+import { parseFailureOutput } from './parser.js';
+import type { ParsedFailure } from './parser.js';
+import { captureEnv } from './env.js';
+import type { EnvSnapshot, ExecFn } from './env.js';
+import { resolveOwner } from './owner.js';
+import type { OwnerResult } from './owner.js';
+import { suggestNextAction } from './nextAction.js';
+import type { NextAction } from './nextAction.js';
+
+export interface Receipt {
+  command: string;
+  status: 'failed' | 'passed';
+  summary: string;
+  runner: ParsedFailure['runner'];
+  testFile?: string;
+  testName?: string;
+  expected?: string;
+  actual?: string;
+  env: EnvSnapshot;
+  owner?: string;
+  ownerSource: OwnerResult['source'];
+  nextAction?: NextAction;
+  timestamp: string;
+}
+
+export interface BuildReceiptOptions {
+  cwd?: string;
+  exec?: ExecFn;
+  readFile?: (path: string) => string | null;
+  now?: () => Date;
+}
+
+export function buildReceipt(command: string, output: string, opts: BuildReceiptOptions = {}): Receipt {
+  const parsed = parseFailureOutput(output, command);
+  const env = captureEnv({ exec: opts.exec, cwd: opts.cwd });
+  const owner = parsed.testFile
+    ? resolveOwner(parsed.testFile, { cwd: opts.cwd, exec: opts.exec, readFile: opts.readFile })
+    : { source: 'none' as const };
+  const nextAction = suggestNextAction(parsed) ?? undefined;
+
+  const status: Receipt['status'] = /\b(failed|FAIL|✗|×)\b/i.test(output) ? 'failed' : 'passed';
+  const summary = parsed.testName
+    ? `${parsed.testFile ?? 'unknown'}: ${parsed.testName}`
+    : parsed.testFile ?? 'test failure';
+
+  return {
+    command,
+    status,
+    summary,
+    runner: parsed.runner,
+    testFile: parsed.testFile,
+    testName: parsed.testName,
+    expected: parsed.expected,
+    actual: parsed.actual,
+    env,
+    owner: owner.owner,
+    ownerSource: owner.source,
+    nextAction,
+    timestamp: (opts.now ?? (() => new Date()))().toISOString(),
+  };
+}
+
+export function renderJson(receipt: Receipt): string {
+  return JSON.stringify(receipt, null, 2);
+}
+
+export function renderMarkdown(receipt: Receipt): string {
+  const lines: string[] = [];
+  const icon = receipt.status === 'failed' ? '❌' : '✅';
+  lines.push(`${icon} **${receipt.summary}**`);
+  lines.push('');
+  lines.push(`- **Command:** \`${receipt.command}\``);
+  lines.push(`- **Runner:** ${receipt.runner}`);
+  if (receipt.testFile) lines.push(`- **File:** \`${receipt.testFile}\``);
+  if (receipt.expected !== undefined || receipt.actual !== undefined) {
+    lines.push(`- **Expected:** \`${receipt.expected ?? '—'}\``);
+    lines.push(`- **Actual:** \`${receipt.actual ?? '—'}\``);
+  }
+  lines.push(`- **Owner:** ${receipt.owner ?? 'unknown'}${receipt.ownerSource !== 'none' ? ` (${receipt.ownerSource})` : ''}`);
+  if (receipt.nextAction) lines.push(`- **Next:** \`${receipt.nextAction.command}\` — ${receipt.nextAction.reason}`);
+  lines.push('');
+  lines.push('### Environment');
+  lines.push(`- node ${receipt.env.node}`);
+  if (receipt.env.python) lines.push(`- python ${receipt.env.python}`);
+  if (receipt.env.go) lines.push(`- go ${receipt.env.go}`);
+  lines.push(`- ${receipt.env.platform}/${receipt.env.arch} (${receipt.env.release})`);
+  if (receipt.env.gitBranch) lines.push(`- branch \`${receipt.env.gitBranch}\` @ \`${receipt.env.gitCommit ?? '?'}\``);
+  lines.push('');
+  lines.push(`_Generated ${receipt.timestamp}_`);
+  return lines.join('\n');
+}
