@@ -33,7 +33,7 @@ VS Code extension (TypeScript) that shells out to the same core lib and renders 
 - [x] 4. Add owner resolution via CODEOWNERS lookup with git-blame fallback and a test
 - [x] 5. Add next-action suggestion module that maps the failing test file to its rerun command
 - [x] 6. Compose the receipt builder (command, env, expected/actual, owner, next action) and emit JSON + Markdown
-- [ ] 7. Add CLI entry point: 'testreceipt run <test-command>' that runs the command and prints the receipt
+- [x] 7. Add CLI entry point: 'testreceipt run <test-command>' that runs the command and prints the receipt
 - [ ] 8. Add a 'testreceipt show <file>' command to render a saved receipt
 - [ ] 9. Write integration test: run a deliberately failing fixture and assert the receipt fields
 - [ ] 10. Add VS Code extension skeleton (package.json, extension.ts) that imports the core lib and shows the receipt in a webview
