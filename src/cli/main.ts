@@ -59,5 +59,5 @@ if (cmd === '--version' || cmd === '-v') {
   }
 } else {
   usage();
-  process.exitCode = cmd ? 1 : 0;
+  process.exitCode = 2;
 }
