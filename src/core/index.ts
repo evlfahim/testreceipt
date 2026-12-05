@@ -13,3 +13,5 @@ export { parseFailureOutput } from './parser.js';
 export type { ParsedFailure } from './parser.js';
 export { captureEnv } from './env.js';
 export type { EnvSnapshot, ExecFn } from './env.js';
+export { resolveOwner } from './owner.js';
+export type { OwnerResult } from './owner.js';
