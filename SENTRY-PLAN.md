@@ -40,5 +40,5 @@ VS Code extension (TypeScript) that shells out to the same core lib and renders 
 - [x] 11. Document in README: install, run CLI, view receipt, and how to package/publish the VS Code plugin
 - [x] 12. Exit non-zero (e.g. 2) when testreceipt is run with no args
 - [x] 13. Polish the pass path: show a proper pass summary/header and skip failure-only fields when the command exits 0
-- [ ] 14. Bundle the core lib into the .vsix (e.g. esbuild/vsce bundling) so the extension is self-contained
+- [x] 14. Bundle the core lib into the .vsix (e.g. esbuild/vsce bundling) so the extension is self-contained
 - [ ] 15. Replace raw ENOENT with a friendly 'receipt file not found' message in show
