@@ -1,0 +1,1 @@
+- 2026-12-05 08:29 Step 1 done: Scaffolded TestReceipt npm project: TypeScript (NodeNext ESM), vitest, src/core (framework-agnostic lib with createReceipt + CORE_VERSION) and src/cli (bin entry 'testreceipt' with --version and run stub). Tests pass (2/2), build succeeds, CLI runs. README added; committed.

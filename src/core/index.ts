@@ -9,3 +9,5 @@ export interface Receipt {
 export function createReceipt(command: string, summary: string): Receipt {
   return { command, status: 'failed', summary };
 }
+export { parseFailureOutput } from './parser.js';
+export type { ParsedFailure } from './parser.js';

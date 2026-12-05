@@ -1,0 +1,11 @@
+ RUN  v5.1.2 /tmp/demo
+
+ FAIL  test/math.test.ts > add should return sum
+AssertionError: expected 4 to be 5
+ ❯ test/math.test.ts:3:23
+
+Expected: 5
+Received: 4
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
