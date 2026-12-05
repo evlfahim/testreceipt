@@ -27,7 +27,7 @@ TypeScript/Node (CLI) with a small local JSON store; core logic in a framework-a
 VS Code extension (TypeScript) that shells out to the same core lib and renders the receipt in a sidebar/webview; core stays UI-free so the CLI and plugin share one code path
 
 ## Steps
-- [ ] 1. Scaffold npm project with TypeScript, vitest, and a src/core + src/cli split
+- [x] 1. Scaffold npm project with TypeScript, vitest, and a src/core + src/cli split
 - [ ] 2. Add a failing-test fixture and a parser that extracts command, expected, actual from vitest/jest output
 - [ ] 3. Add env snapshot module (node/python/go version, OS, git branch/commit) with a test
 - [ ] 4. Add owner resolution via CODEOWNERS lookup with git-blame fallback and a test
