@@ -68,12 +68,13 @@ To try it locally, open the `vscode-extension/` folder in VS Code and press `F5`
 
 ```sh
 cd vscode-extension
-npm install --save-dev @vscode/vsce
-npx vsce package        # produces testreceipt-vscode-<version>.vsix
+npm install
+npm run build           # bundles src/extension.ts + the core lib into dist/extension.js (esbuild)
+npx vsce package        # produces testreceipt-vscode-<version>.vsix (self-contained)
 npx vsce publish        # publishes to the VS Code Marketplace (requires a publisher account + PAT)
 ```
 
-Before publishing, bump `version` in `vscode-extension/package.json`, set the `publisher` field to your Marketplace publisher, and make sure `dist/extension.js` is built. The extension loads the core lib from `../../dist/core/index.js`, so publish the CLI package (or bundle the core) alongside it.
+The extension is self-contained: `npm run build` bundles `src/extension.ts` together with the core lib (`../src/core`) into a single `dist/extension.js` via esbuild, so the `.vsix` does not depend on the CLI package being installed. Before publishing, bump `version` in `vscode-extension/package.json` and set the `publisher` field to your Marketplace publisher.
 
 ## Development
 

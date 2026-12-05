@@ -49,7 +49,7 @@ function receiptHtml(body: string): string {
 
 export function activate(context: vscode.ExtensionContext): void {
   const disposable = vscode.commands.registerCommand('testreceipt.showReceipt', async () => {
-    const { loadReceipt, renderMarkdown } = await import('../../dist/core/index.js');
+    const { loadReceipt, renderMarkdown } = await import('../../src/core/index.js');
     const workspace = vscode.workspace.workspaceFolders?.[0];
     const receiptPath = workspace
       ? path.join(workspace.uri.fsPath, '.testreceipt', 'receipt.json')

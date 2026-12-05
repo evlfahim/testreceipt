@@ -50,24 +50,24 @@ export function buildReceipt(command: string, output: string, opts: BuildReceipt
       : parsed.testFile ?? 'test failure';
 
   const passed = status === 'passed';
-  return {
+  const receipt: Receipt = {
     command,
     status,
     summary,
     runner: parsed.runner,
-    ...(passed ? {} : {
-      testFile: parsed.testFile,
-      testName: parsed.testName,
-      expected: parsed.expected,
-      actual: parsed.actual,
-      owner: owner.owner,
-      ownerSource: owner.source,
-      nextAction,
-    }),
-    ...(passed ? { ownerSource: 'none' as const } : {}),
+    ownerSource: passed ? 'none' : owner.source,
     env,
     timestamp: (opts.now ?? (() => new Date()))().toISOString(),
   };
+  if (!passed) {
+    receipt.testFile = parsed.testFile;
+    receipt.testName = parsed.testName;
+    receipt.expected = parsed.expected;
+    receipt.actual = parsed.actual;
+    receipt.owner = owner.owner;
+    receipt.nextAction = nextAction;
+  }
+  return receipt;
 }
 
 export function renderJson(receipt: Receipt): string {

@@ -8,8 +8,12 @@
   "engines": {
     "vscode": "^1.85.0"
   },
-  "categories": ["Other"],
-  "activationEvents": ["onCommand:testreceipt.showReceipt"],
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:testreceipt.showReceipt"
+  ],
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
@@ -20,12 +24,13 @@
     ]
   },
   "scripts": {
-    "build": "tsc -p .",
+    "build": "esbuild src/extension.ts --bundle --platform=node --external:vscode --format=cjs --outfile=dist/extension.js",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@types/vscode": "^1.85.0",
     "@types/node": "^26.6.11",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.27.0",
     "typescript": "^7.0.2"
   }
 }

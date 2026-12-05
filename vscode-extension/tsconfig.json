@@ -4,13 +4,11 @@
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "lib": ["ES2022"],
-    "outDir": "dist",
-    "rootDir": "src",
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "sourceMap": true,
+    "noEmit": true,
     "types": ["node", "vscode"]
   },
-  "include": ["src"]
+  "include": ["src", "../src/core"]
 }
