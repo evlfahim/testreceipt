@@ -1,0 +1,27 @@
+{
+  "name": "testreceipt",
+  "version": "0.1.0",
+  "description": "Local-first CLI that turns a failing test into a one-line, actionable receipt",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/core/index.js",
+  "bin": {
+    "testreceipt": "dist/cli/main.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
