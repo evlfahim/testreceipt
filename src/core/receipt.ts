@@ -105,7 +105,15 @@ export function renderMarkdown(receipt: Receipt): string {
 }
 
 export function loadReceipt(path: string): Receipt {
-  const raw = readFileSync(path, 'utf8');
+  let raw: string;
+  try {
+    raw = readFileSync(path, 'utf8');
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === 'ENOENT') {
+      throw new Error(`receipt file not found: ${path}`);
+    }
+    throw err;
+  }
   const parsed = JSON.parse(raw) as Receipt;
   if (!parsed || typeof parsed !== 'object' || typeof parsed.command !== 'string') {
     throw new Error(`Invalid receipt file: ${path}`);

@@ -23,3 +23,9 @@ describe('loadReceipt', () => {
     expect(() => loadReceipt(p)).toThrow();
   });
 });
+
+describe('loadReceipt missing file', () => {
+  it('throws a friendly message', () => {
+    expect(() => loadReceipt(join(dir, 'nope.json'))).toThrow(/receipt file not found/);
+  });
+});
