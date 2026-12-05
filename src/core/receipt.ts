@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { parseFailureOutput } from './parser.js';
 import type { ParsedFailure } from './parser.js';
 import { captureEnv } from './env.js';
@@ -88,4 +89,13 @@ export function renderMarkdown(receipt: Receipt): string {
   lines.push('');
   lines.push(`_Generated ${receipt.timestamp}_`);
   return lines.join('\n');
+}
+
+export function loadReceipt(path: string): Receipt {
+  const raw = readFileSync(path, 'utf8');
+  const parsed = JSON.parse(raw) as Receipt;
+  if (!parsed || typeof parsed !== 'object' || typeof parsed.command !== 'string') {
+    throw new Error(`Invalid receipt file: ${path}`);
+  }
+  return parsed;
 }

@@ -8,5 +8,5 @@ export { resolveOwner } from './owner.js';
 export type { OwnerResult } from './owner.js';
 export { suggestNextAction } from './nextAction.js';
 export type { NextAction } from './nextAction.js';
-export { buildReceipt, renderJson, renderMarkdown } from './receipt.js';
+export { buildReceipt, renderJson, renderMarkdown, loadReceipt } from './receipt.js';
 export type { Receipt, BuildReceiptOptions } from './receipt.js';

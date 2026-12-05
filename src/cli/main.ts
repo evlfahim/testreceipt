@@ -2,7 +2,7 @@
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { CORE_VERSION, buildReceipt, renderJson, renderMarkdown } from '../core/index.js';
+import { CORE_VERSION, buildReceipt, renderJson, renderMarkdown, loadReceipt } from '../core/index.js';
 
 const args = process.argv.slice(2);
 const cmd = args[0];
@@ -46,7 +46,17 @@ if (cmd === '--version' || cmd === '-v') {
     process.exitCode = result.status ?? (receipt.status === 'failed' ? 1 : 0);
   }
 } else if (cmd === 'show') {
-  console.log('not yet implemented');
+  const rest = args.slice(1);
+  const jsonFlag = rest.includes('--json');
+  const positional = rest.filter((a) => a !== '--json');
+  const file = positional[0] ?? '.testreceipt/receipt.json';
+  try {
+    const receipt = loadReceipt(file);
+    console.log(jsonFlag ? renderJson(receipt) : renderMarkdown(receipt));
+  } catch (err) {
+    console.error(`Error: could not load receipt: ${err instanceof Error ? err.message : String(err)}`);
+    process.exitCode = 2;
+  }
 } else {
   usage();
   process.exitCode = cmd ? 1 : 0;
