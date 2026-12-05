@@ -11,3 +11,5 @@ export function createReceipt(command: string, summary: string): Receipt {
 }
 export { parseFailureOutput } from './parser.js';
 export type { ParsedFailure } from './parser.js';
+export { captureEnv } from './env.js';
+export type { EnvSnapshot, ExecFn } from './env.js';
