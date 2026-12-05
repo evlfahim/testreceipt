@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="420" viewBox="0 0 560 420" font-family="monospace">
+  <rect width="560" height="420" fill="#0f172a"/>
+  <text x="24" y="40" fill="#38bdf8" font-size="20" font-weight="bold">TestReceipt</text>
+  <text x="24" y="64" fill="#94a3b8" font-size="12">failing test → one-line receipt</text>
+  <line x1="24" y1="80" x2="536" y2="80" stroke="#334155" stroke-dasharray="6 4"/>
+  <text x="24" y="112" fill="#f87171" font-size="16" font-weight="bold">✗ failed</text>
+  <text x="24" y="140" fill="#e2e8f0" font-size="13">test/math.test.ts: add should return sum</text>
+  <text x="24" y="170" fill="#94a3b8" font-size="12">runner: vitest</text>
+  <text x="24" y="196" fill="#94a3b8" font-size="12">expected: 5   actual: 4</text>
+  <text x="24" y="222" fill="#94a3b8" font-size="12">owner: Jarvis Sentry (git blame)</text>
+  <text x="24" y="248" fill="#94a3b8" font-size="12">node v22.23.5 · linux x64 · main @ fbb8336</text>
+  <line x1="24" y1="268" x2="536" y2="268" stroke="#334155" stroke-dasharray="6 4"/>
+  <text x="24" y="300" fill="#4ade80" font-size="13" font-weight="bold">next action</text>
+  <rect x="24" y="316" width="512" height="40" rx="6" fill="#1e293b"/>
+  <text x="40" y="342" fill="#4ade80" font-size="14">npx vitest run test/math.test.ts</text>
+</svg>
