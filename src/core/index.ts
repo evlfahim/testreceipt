@@ -15,3 +15,5 @@ export { captureEnv } from './env.js';
 export type { EnvSnapshot, ExecFn } from './env.js';
 export { resolveOwner } from './owner.js';
 export type { OwnerResult } from './owner.js';
+export { suggestNextAction } from './nextAction.js';
+export type { NextAction } from './nextAction.js';
