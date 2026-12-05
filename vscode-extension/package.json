@@ -1,0 +1,31 @@
+{
+  "name": "testreceipt-vscode",
+  "displayName": "TestReceipt",
+  "description": "Show the latest TestReceipt failure receipt in a webview",
+  "version": "0.1.0",
+  "publisher": "testreceipt",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onCommand:testreceipt.showReceipt"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "testreceipt.showReceipt",
+        "title": "TestReceipt: Show Receipt"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
